@@ -1,0 +1,26 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "G93HPX4T5M.com.healthai.sg",
+        "paths": ["/fitbit-callback", "/fitbit-callback/*", "/app/*"]
+      },
+      {
+        "appID": "G93HPX4T5M.com.healthai.sg.stg",
+        "paths": ["/fitbit-callback", "/fitbit-callback/*", "/app/*"]
+      },
+      {
+        "appID": "G93HPX4T5M.com.healthai.sg.dev",
+        "paths": ["/fitbit-callback", "/fitbit-callback/*", "/app/*"]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "G93HPX4T5M.com.healthai.sg",
+      "G93HPX4T5M.com.healthai.sg.stg",
+      "G93HPX4T5M.com.healthai.sg.dev"
+    ]
+  }
+}

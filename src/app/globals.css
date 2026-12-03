@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Common Radius */
+  --radius-card: 1.5rem;
+  --radius-lg: var(--radius-card);
+  --radius-md: calc(var(--radius-card) - 2px);
+  --radius-sm: calc(var(--radius-card) - 4px);
+  --radius-xl: calc(var(--radius-card) + 4px);
+  --radius-2xl: calc(var(--radius-card) + 8px);
+  --radius-3xl: calc(var(--radius-card) + 12px);
+  --radius-4xl: calc(var(--radius-card) + 16px);
+
+  /* Mapped Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Health AI Specific */
+  --color-header: var(--header);
+  --color-profile-item: var(--profile-item);
+
+  /* Macro Colors */
+  --color-macro-calories: var(--macro-calories);
+  --color-macro-carbs: var(--macro-carbs);
+  --color-macro-fat: var(--macro-fat);
+  --color-macro-protein: var(--macro-protein);
+
+  /* Intensity Colors */
+  --color-low: var(--low);
+  --color-medium: var(--medium);
+  --color-high: var(--high);
+
+  /* Progress Journey Colors */
+  --color-progress-reached: var(--progress-reached);
+  --color-progress-unreached: var(--progress-unreached);
+  --color-progress-path: var(--progress-path);
+  --color-progress-current: var(--progress-current);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  /* Health AI Brand Colors - Light */
+  --primary: hsl(236 45% 32%); /* #2D3277 */
+  --primary-foreground: hsl(0 0% 100%);
+
+  --background: hsl(210 40% 98%);
+  --foreground: hsl(222 47% 11%);
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222 47% 11%);
+
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222 47% 11%);
+
+  --secondary: #f2f2f2;
+  --secondary-foreground: hsl(222 47% 11%);
+
+  --muted: #f2f2f2;
+  --muted-foreground: hsl(215.4 16.3% 46.9%);
+
+  --accent: #f2f2f2;
+  --accent-foreground: hsl(222 47% 11%);
+
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(210 40% 98%);
+
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: var(--primary);
+
+  --header: hsl(0 0% 94%); /* #f0f0f0 */
+  --profile-item: #f2f2f2;
+
+  /* Macro Specific Colors */
+  --macro-calories: hsl(284 97% 31%); /* #74029C */
+  --macro-carbs: hsl(43 100% 50%); /* #FFB600 */
+  --macro-fat: hsl(67 51% 47%); /* #A7B63B */
+  --macro-protein: hsl(353 67% 42%); /* #B22334 */
+
+  /* Intensity Colors */
+  --low: hsl(142 76% 36%);
+  --medium: hsl(45 93% 47%);
+  --high: hsl(0 84% 60%);
+
+  /* Progress Journey Colors */
+  --progress-reached: hsl(142 70% 45%);
+  --progress-unreached: hsl(220 13% 69%);
+  --progress-path: #808080;
+  --progress-current: hsl(236 45% 32%);
+}
+
+.dark {
+  /* Soft black dark mode with subtle warmth */
+  --primary: hsl(236 50% 60%);
+  --primary-foreground: hsl(0 0% 98%);
+
+  --background: hsl(0 0% 8%); /* Soft black background */
+  --foreground: hsl(0 0% 92%); /* Soft white text */
+
+  --card: hsl(0 0% 12%); /* Elevated soft black for cards */
+  --card-foreground: hsl(0 0% 92%);
+
+  --popover: hsl(0 0% 12%);
+  --popover-foreground: hsl(0 0% 92%);
+
+  --secondary: hsl(0 0% 16%); /* Subtle gray elevation */
+  --secondary-foreground: hsl(0 0% 92%);
+
+  --muted: hsl(0 0% 16%);
+  --muted-foreground: hsl(0 0% 60%); /* Soft gray text */
+
+  --accent: hsl(0 0% 18%);
+  --accent-foreground: hsl(0 0% 92%);
+
+  --destructive: hsl(0 68% 58%);
+  --destructive-foreground: hsl(0 0% 98%);
+
+  --border: hsl(0 0% 20%); /* Subtle borders */
+  --input: hsl(0 0% 20%);
+  --ring: var(--primary);
+
+  --header: hsl(0 0% 10%); /* Slightly different header */
+  --profile-item: hsl(0 0% 14%);
+
+  /* Vibrant macro colors that pop against black */
+  --macro-calories: hsl(280 85% 70%);
+  --macro-carbs: hsl(43 100% 60%);
+  --macro-fat: hsl(75 60% 55%);
+  --macro-protein: hsl(355 75% 65%);
+
+  /* Intensity Colors */
+  --low: hsl(142 70% 45%);
+  --medium: hsl(45 93% 58%);
+  --high: hsl(0 84% 65%);
+
+  /* Progress Colors */
+  --progress-reached: hsl(142 65% 55%);
+  --progress-unreached: hsl(220 13% 40%);
+  --progress-path: #94a3b8;
+  --progress-current: hsl(236 50% 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
