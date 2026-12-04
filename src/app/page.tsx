@@ -1,9 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
-import { toast } from 'sonner';
 import {
   BarChart3,
   Calculator,
@@ -21,17 +19,12 @@ import { SocialIcon } from '@/components/ui/social-icon';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { FadeIn, FadeInStagger } from '@/components/ui/fade-in';
+import { publicAsset } from '@/lib/public-asset';
 
 const DEFAULT_APP_STORE_URL = 'https://apps.apple.com/app/health-ai-by-sge/id6759547309';
 const DEFAULT_GOOGLE_STORE_URL = 'https://play.google.com/store/apps/details?id=com.healthai.sg';
 const DEFAULT_ANDROID_APK_URL =
   'https://loadly.io/manager/version/download/a49dc39ef93b27d81109999d2b0aa37c';
-
-interface StoreLinks {
-  appStoreUrl: string;
-  playStoreUrl: string;
-  androidApkUrl: string;
-}
 
 interface StoreBadgeLinkProps {
   href: string;
@@ -54,75 +47,16 @@ function StoreBadgeLink({ href, ariaLabel, badgeSrc, badgeAlt, className }: Stor
         role="img"
         aria-label={badgeAlt}
         className="block h-full w-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${badgeSrc})` }}
+        style={{ backgroundImage: `url(${publicAsset(badgeSrc)})` }}
       />
     </a>
   );
 }
 
-interface StoreBadgeButtonProps {
-  onClick: () => void;
-  badgeSrc: string;
-  badgeAlt: string;
-  className: string;
-}
-
-function StoreBadgeButton({ onClick, badgeSrc, badgeAlt, className }: StoreBadgeButtonProps) {
-  return (
-    <button onClick={onClick} className={className} type="button" aria-label={badgeAlt}>
-      <span
-        role="img"
-        aria-label={badgeAlt}
-        className="block h-full w-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${badgeSrc})` }}
-      />
-    </button>
-  );
-}
-
 export default function Home() {
-  const [storeLinks, setStoreLinks] = useState<StoreLinks>({
-    appStoreUrl: DEFAULT_APP_STORE_URL,
-    playStoreUrl: DEFAULT_GOOGLE_STORE_URL,
-    androidApkUrl: DEFAULT_ANDROID_APK_URL,
-  });
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadStoreLinks() {
-      try {
-        const response = await fetch('/api/store-links', { cache: 'no-store' });
-
-        if (!response.ok) {
-          return;
-        }
-
-        const data = (await response.json()) as Partial<StoreLinks>;
-
-        if (!isMounted) {
-          return;
-        }
-
-        setStoreLinks({
-          appStoreUrl: data.appStoreUrl || DEFAULT_APP_STORE_URL,
-          playStoreUrl: data.playStoreUrl || DEFAULT_GOOGLE_STORE_URL,
-          androidApkUrl: data.androidApkUrl || DEFAULT_ANDROID_APK_URL,
-        });
-      } catch {
-        // Fall back to defaults silently.
-      }
-    }
-
-    loadStoreLinks();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  const { appStoreUrl, playStoreUrl, androidApkUrl } = storeLinks;
-  const hasPlayStoreUrl = Boolean(playStoreUrl);
+  const appStoreUrl = DEFAULT_APP_STORE_URL;
+  const playStoreUrl = DEFAULT_GOOGLE_STORE_URL;
+  const androidApkUrl = DEFAULT_ANDROID_APK_URL;
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground overflow-x-hidden selection:bg-primary/10 selection:text-primary">
@@ -169,26 +103,13 @@ export default function Home() {
                         badgeAlt="Download on App Store"
                         className="inline-block relative w-[160px] h-[50px] md:w-[180px] md:h-[54px] transition-all hover:scale-105 hover:shadow-lg hover:shadow-primary/5 ring-1 ring-black/5 rounded-xl overflow-hidden cursor-pointer"
                       />
-                      {hasPlayStoreUrl ? (
-                        <StoreBadgeLink
-                          href={playStoreUrl}
-                          ariaLabel="Download Health AI on Google Play"
-                          badgeSrc="/svg/googlestore.svg"
-                          badgeAlt="Get it on Google Play"
-                          className="inline-block relative w-[160px] h-[50px] md:w-[180px] md:h-[54px] transition-all hover:scale-105 hover:shadow-lg hover:shadow-primary/5 ring-1 ring-black/5 rounded-xl overflow-hidden cursor-pointer"
-                        />
-                      ) : (
-                        <StoreBadgeButton
-                          onClick={() =>
-                            toast.info('Google Play Version Coming Soon', {
-                              description: 'The Android app is currently in review.',
-                            })
-                          }
-                          badgeSrc="/svg/googlestore.svg"
-                          badgeAlt="Get it on Google Play"
-                          className="inline-block relative w-[160px] h-[50px] md:w-[180px] md:h-[54px] transition-all hover:scale-105 hover:shadow-lg hover:shadow-primary/5 ring-1 ring-black/5 rounded-xl overflow-hidden cursor-pointer"
-                        />
-                      )}
+                      <StoreBadgeLink
+                        href={playStoreUrl}
+                        ariaLabel="Download Health AI on Google Play"
+                        badgeSrc="/svg/googlestore.svg"
+                        badgeAlt="Get it on Google Play"
+                        className="inline-block relative w-[160px] h-[50px] md:w-[180px] md:h-[54px] transition-all hover:scale-105 hover:shadow-lg hover:shadow-primary/5 ring-1 ring-black/5 rounded-xl overflow-hidden cursor-pointer"
+                      />
                     </div>
                   </div>
                 </FadeIn>
@@ -232,7 +153,7 @@ export default function Home() {
                   {/* Screen Content */}
                   <div className="rounded-[2.5rem] overflow-hidden w-full h-full bg-white relative">
                     <Image
-                      src="/app_home.PNG"
+                      src={publicAsset('/app_home.PNG')}
                       alt="Health AI App Home Screen"
                       fill
                       className="object-cover w-full h-full"
@@ -248,7 +169,7 @@ export default function Home() {
                   <div className="relative mx-auto border-gray-900 bg-gray-900 border-[8px] rounded-[2.5rem] h-[650px] w-[300px] shadow-xl ring-1 ring-black/5">
                     <div className="rounded-[2rem] overflow-hidden w-full h-full bg-white relative">
                       <Image
-                        src="/app_home2.PNG"
+                        src={publicAsset('/app_home2.PNG')}
                         alt="Health AI App Features"
                         fill
                         className="object-cover w-full h-full"
@@ -387,31 +308,17 @@ export default function Home() {
                     </div>
                     <h3 className="text-2xl font-semibold text-white">Choose Play Store or APK</h3>
                     <p className="mt-3 text-sm leading-relaxed text-white/70">
-                      {hasPlayStoreUrl
-                        ? 'Google Play is now available, and you can still use the direct APK download if you prefer.'
-                        : 'Google Play is still under review. You can wait for the store release or install the latest APK right away.'}
+                      Google Play is now available, and you can still use the direct APK download if you
+                      prefer.
                     </p>
                     <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                      {hasPlayStoreUrl ? (
-                        <StoreBadgeLink
-                          href={playStoreUrl}
-                          ariaLabel="Download Health AI on Google Play"
-                          badgeSrc="/svg/googlestore.svg"
-                          badgeAlt="Get it on Google Play"
-                          className="inline-block relative h-[50px] w-[160px] transition-all hover:scale-105 hover:shadow-xl hover:shadow-black/20 cursor-pointer sm:h-[54px] sm:w-[180px]"
-                        />
-                      ) : (
-                        <StoreBadgeButton
-                          onClick={() =>
-                            toast.info('Google Play Version Coming Soon', {
-                              description: 'The Android app is currently in review.',
-                            })
-                          }
-                          badgeSrc="/svg/googlestore.svg"
-                          badgeAlt="Get it on Google Play"
-                          className="inline-block relative h-[50px] w-[160px] transition-all hover:scale-105 hover:shadow-xl hover:shadow-black/20 cursor-pointer sm:h-[54px] sm:w-[180px]"
-                        />
-                      )}
+                      <StoreBadgeLink
+                        href={playStoreUrl}
+                        ariaLabel="Download Health AI on Google Play"
+                        badgeSrc="/svg/googlestore.svg"
+                        badgeAlt="Get it on Google Play"
+                        className="inline-block relative h-[50px] w-[160px] transition-all hover:scale-105 hover:shadow-xl hover:shadow-black/20 cursor-pointer sm:h-[54px] sm:w-[180px]"
+                      />
                       <a
                         href={androidApkUrl}
                         target="_blank"
@@ -423,9 +330,8 @@ export default function Home() {
                       </a>
                     </div>
                     <p className="mt-4 text-xs text-white/50">
-                      {hasPlayStoreUrl
-                        ? 'Choose Google Play for the store release, or use the direct APK download for manual installation.'
-                        : 'Best for Android users who want immediate access before Google Play approval.'}
+                      Choose Google Play for the store release, or use the direct APK download for manual
+                      installation.
                     </p>
                   </div>
                 </FadeIn>
@@ -436,9 +342,8 @@ export default function Home() {
                 >
                   <Zap className="h-4 w-4 text-blue-300" />
                   <p className="text-sm text-white/90 font-light">
-                    {hasPlayStoreUrl
-                      ? 'iOS and Google Play are available now, and the Android APK is also ready to download. Syncs with Apple Health & Fitbit.'
-                      : 'iOS is available now, Google Play is in review, and the Android APK is ready to download. Syncs with Apple Health & Fitbit.'}
+                    iOS and Google Play are available now, and the Android APK is also ready to download.
+                    Syncs with Apple Health & Fitbit.
                   </p>
                 </FadeIn>
               </div>

@@ -1,31 +1,17 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  output: 'standalone',
-  reactCompiler: true,
+const basePath = process.env.GITHUB_PAGES === "true" ? "/Health-AI" : "";
 
-  // Ensure apple-app-site-association is served with correct Content-Type
-  async headers() {
-    return [
-      {
-        source: '/.well-known/apple-app-site-association',
-        headers: [
-          {
-            key: 'Content-Type',
-            value: 'application/json',
-          },
-        ],
-      },
-      {
-        source: '/.well-known/assetlinks.json',
-        headers: [
-          {
-            key: 'Content-Type',
-            value: 'application/json',
-          },
-        ],
-      },
-    ];
+const nextConfig: NextConfig = {
+  output: "export",
+  ...(basePath ? { basePath } : {}),
+  trailingSlash: true,
+  reactCompiler: true,
+  images: {
+    unoptimized: true,
+  },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
   },
 };
 

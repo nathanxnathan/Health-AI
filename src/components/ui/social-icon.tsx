@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { publicAsset } from '@/lib/public-asset';
 
 type SocialPlatform = 'tiktok' | 'facebook' | 'instagram' | 'youtube';
 
@@ -27,7 +28,7 @@ export function SocialIcon({ name, href, size = 24, className }: SocialIconProps
       className={cn('transition-opacity hover:opacity-80 block', className)}
     >
       <Image
-        src={icons[name]}
+        src={publicAsset(icons[name])}
         alt={`${name} icon`}
         width={size}
         height={size}

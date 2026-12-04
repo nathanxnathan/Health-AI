@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Suspense } from 'react';
+import { publicAsset } from '@/lib/public-asset';
 
 interface NavbarProps {
   disableLogoClick?: boolean;
@@ -20,14 +21,14 @@ function NavbarContent({ disableLogoClick = false }: NavbarProps) {
   const logoContent = (
     <>
       <Image
-        src="/3xLogo.png"
+        src={publicAsset('/3xLogo.png')}
         alt="Health AI Logo"
         fill
         className="object-contain object-left dark:hidden"
         priority
       />
       <Image
-        src="/3xLogoWhite.png"
+        src={publicAsset('/3xLogoWhite.png')}
         alt="Health AI Logo"
         fill
         className="object-contain object-left hidden dark:block"

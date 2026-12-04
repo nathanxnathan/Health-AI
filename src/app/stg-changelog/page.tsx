@@ -8,9 +8,7 @@ const CHANGELOG_URL = 'https://cdn-stg.nanosgetech.site/healthai-stg/portal-stg/
 async function getChangelog(): Promise<ChangelogEntry[]> {
   console.log(`[Changelog] Fetching from ${CHANGELOG_URL}...`);
   try {
-    const res = await fetch(CHANGELOG_URL, {
-      next: { revalidate: 60 },
-    });
+    const res = await fetch(CHANGELOG_URL, { cache: 'force-cache' });
 
     if (!res.ok) {
       console.error(`[Changelog] Failed to fetch: ${res.status} ${res.statusText}`);

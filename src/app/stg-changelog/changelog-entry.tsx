@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { publicAsset } from '@/lib/public-asset';
 
 interface ChangelogEntry {
   version: string;
@@ -65,7 +66,7 @@ export function ChangelogEntryItem({ entry, index }: ChangelogEntryItemProps) {
               <Button asChild variant="ghost" size="sm" className="h-9 gap-2 px-3 hover:bg-muted">
                 <Link href={entry.downloadLink} target="_blank" rel="noopener noreferrer">
                   <Image
-                    src="/svg/apple-173-svgrepo-com.svg"
+                    src={publicAsset('/svg/apple-173-svgrepo-com.svg')}
                     alt="Apple"
                     width={14}
                     height={14}
@@ -77,7 +78,7 @@ export function ChangelogEntryItem({ entry, index }: ChangelogEntryItemProps) {
               <Button asChild variant="ghost" size="sm" className="h-9 gap-2 px-3 hover:bg-muted">
                 <Link href={entry.downloadLink} target="_blank" rel="noopener noreferrer">
                   <Image
-                    src="/svg/android-social-media-svgrepo-com.svg"
+                    src={publicAsset('/svg/android-social-media-svgrepo-com.svg')}
                     alt="Android"
                     width={14}
                     height={14}
